@@ -298,8 +298,12 @@ def main() -> None:
     parser.add_argument(
         "--sessions-config",
         "-c",
-        help="Path to sessions config (default ~/.config/sessions.yaml)",
-        default="~/.config/sessions.yaml",
+        help="Path to sessions config (default: $XDG_CONFIG_HOME/sessions/config.yaml)",
+        default=os.path.join(
+            os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"),
+            "sessions",
+            "config.yaml",
+        ),
     )
     args = parser.parse_args()
 

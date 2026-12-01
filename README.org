@@ -30,7 +30,7 @@
   options:
     -h, --help            show this help message and exit
     --sessions-config, -c SESSIONS_CONFIG
-                          Path to sessions config (default ~/.config/sessions.yaml)
+                          Path to sessions config (default: $XDG_CONFIG_HOME/sessions/config.yaml)
 #+end_example
 
 Each =sessions= argument selects the session with exactly this name, or all sessions starting with it if none matches exactly.
@@ -116,7 +116,7 @@ Notes:
 - If a session name appears twice, the last one wins
 
 An example config file with some edge cases for testing can be found in [[./example_config.yaml]].
-The default config path is =~/.config/sessions.yaml=.
+The default config path is =$XDG_CONFIG_HOME/sessions/config.yaml=.
 
 * Credits
 
