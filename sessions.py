@@ -153,6 +153,22 @@ def signal_pane(pane: libtmux.Pane, sig: signal.Signals) -> None:
         pass
 
 
+def attach_session(sessions: SessionsConfig) -> Notes:
+    if len(sessions) != 1:
+        matched = f", matched: {', '.join(sessions)}" if sessions else ""
+        error(f"attach needs exactly one session{matched}")
+
+    (session_name,) = sessions
+
+    if session_name not in {s.name for s in server.sessions}:
+        return {session_name: "not running"}
+
+    # Attach to session by replacing the current process
+    os.execvp(
+        "tmux", ["tmux", "-L", "sessions", "attach-session", "-t", f"={session_name}"]
+    )
+
+
 def start_sessions(sessions: SessionsConfig) -> Notes:
     notes = {}
 
@@ -275,6 +291,8 @@ COMMANDS: dict[str, Callable[[SessionsConfig], Notes]] = {
     "": lambda _: {},
     "ls": lambda _: {},
     "list": lambda _: {},
+    "a": attach_session,
+    "attach": attach_session,
     "start": start_sessions,
     "restart": restart_sessions,
     "stop": stop_sessions,
