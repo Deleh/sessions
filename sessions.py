@@ -29,7 +29,7 @@ class Format(StrEnum):
     CLEAR = "\r\033[K"
 
 
-server = libtmux.Server()
+server = libtmux.Server(socket_name="sessions")
 
 
 def error(message: str) -> NoReturn:
