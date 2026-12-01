@@ -18,12 +18,12 @@
 * Usage
 
 #+begin_example
-  usage: sessions [-h] [--sessions-config SESSIONS_CONFIG] {ls,list,start,restart,stop} [sessions ...]
+  usage: sessions [-h] [--sessions-config SESSIONS_CONFIG] [{,ls,list,a,attach,start,restart,stop}] [sessions ...]
 
   Run configured commands in detached tmux sessions.
 
   positional arguments:
-    {ls,list,start,restart,stop}
+    {,ls,list,a,attach,start,restart,stop}
                           Sessions command
     sessions              Session names or prefixes (default: all configured)
 
@@ -37,16 +37,18 @@ Each =sessions= argument selects the session with exactly this name, or all sess
 
 ** Commands
 
-| Command       | Description                                               |
-|---------------+-----------------------------------------------------------|
-| =ls= / =list= | Shows all configured sessions and their current state     |
-| =start=       | Creates missing sessions and restarts idle or failed ones |
-| =stop=        | Sends =SIGTERM=, waits up to 30s, then sends =SIGKILL=    |
-| =restart=     | First =stop=, then =start=                                |
+| Command                | Description                                               |
+|------------------------+-----------------------------------------------------------|
+| (none) / =ls= / =list= | Shows all configured sessions and their current state     |
+| =a= / =attach=         | Attaches to the single matching session                   |
+| =start=                | Creates missing sessions and restarts idle or failed ones |
+| =stop=                 | Sends =SIGTERM=, waits up to 30s, then sends =SIGKILL=    |
+| =restart=              | First =stop=, then =start=                                |
 
-Sessions can be observed via =tmux=:
-- =tmux attach -t <session_name>= to attach to a running session
-- =Ctrl-b d= to detach from a running session
+Notes:
+- All sessions run on their own tmux socket named =sessions=. Manual tmux commands need =tmux -L sessions ...=
+- No command behaves like =list=. To show a subset of sessions =ls= or =list= is needed
+- To detach from an attached session use "prefix, then =d=" (default tmux prefix is =Ctrl-b=)
 
 ** States
 
@@ -56,7 +58,10 @@ Sessions can be observed via =tmux=:
 | =idle=      | Command finished with exit code =0=                              |
 | =error=     | Command failed with an exit code or was killed by a signal       |
 | =stopped=   | No tmux session exists                                           |
-| =unmanaged= | Session wasn't created by /sessions/, =start= and =stop= skip it |
+| =unmanaged= | Session wasn't created by /sessions/. =start= and =stop= skip it |
+
+Notes:
+- =unmanaged= applies only to sessions on the =sessions= socket with a configured name, created manually with =tmux -L sessions new -s <name>=
 
 * Installation
 ** Requirements
@@ -116,7 +121,7 @@ Notes:
 - If a session name appears twice, the last one wins
 
 An example config file with some edge cases for testing can be found in [[./example_config.yaml]].
-The default config path is =$XDG_CONFIG_HOME/sessions/config.yaml=.
+The default config path is =$XDG_CONFIG_HOME/sessions/config.yaml= (=~/.config/sessions/config.yaml= if =$XDG_CONFIG_HOME= is unset or empty).
 
 * Credits
 
