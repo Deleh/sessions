@@ -272,6 +272,7 @@ def list_sessions(sessions: SessionsConfig, notes: Notes) -> None:
 
 
 COMMANDS: dict[str, Callable[[SessionsConfig], Notes]] = {
+    "": lambda _: {},
     "ls": lambda _: {},
     "list": lambda _: {},
     "start": start_sessions,
@@ -287,6 +288,8 @@ def main() -> None:
     )
     parser.add_argument(
         "command",
+        nargs="?",
+        default="",
         choices=COMMANDS,
         help="Sessions command",
     )
@@ -298,12 +301,12 @@ def main() -> None:
     parser.add_argument(
         "--sessions-config",
         "-c",
-        help="Path to sessions config (default: $XDG_CONFIG_HOME/sessions/config.yaml)",
         default=os.path.join(
             os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"),
             "sessions",
             "config.yaml",
         ),
+        help="Path to sessions config (default: $XDG_CONFIG_HOME/sessions/config.yaml)",
     )
     args = parser.parse_args()
 
