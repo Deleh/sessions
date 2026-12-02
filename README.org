@@ -115,7 +115,7 @@ The following snippet shows two configured sessions:
 Notes:
 - Each top-level key defines a session
 - The =command= is mandatory
-- The =directory= is optional
+- The =directory= is optional and it defaults to the current working directory where /sessions/ is run
 - =~= and =$VARS= are expanded in the =directory=
 - Session names can't contain =.= or =:=
 - If a session name appears twice, the last one wins
